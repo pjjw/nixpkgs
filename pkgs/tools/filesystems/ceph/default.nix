@@ -124,10 +124,10 @@ let
   ]);
   sitePackages = ceph-python-env.python.sitePackages;
 
-  version = "14.2.16";
+  version = "14.2.22";
   src = fetchurl {
     url = "http://download.ceph.com/tarballs/ceph-${version}.tar.gz";
-    sha256 = "sha256:0lmdri415hqczc9565s5m5568pnj97ipqxgnw6085kps0flwq5zh";
+    sha256 = "sha256-KfBpdLSFIe4f7UbsHfOs6eAxjahOB44xORdNGh2JTQ4=";
   };
 in rec {
   ceph = stdenv.mkDerivation {
@@ -136,7 +136,6 @@ in rec {
 
     patches = [
       ./0000-fix-SPDK-build-env-14.patch
-      ./ceph-glibc-2-32-sigdescr_np-14.patch
     ];
 
     nativeBuildInputs = [

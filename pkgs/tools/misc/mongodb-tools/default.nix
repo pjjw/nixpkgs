@@ -18,7 +18,7 @@ let
     "mongotop"
     "mongoreplay"
   ];
-  version = "4.2.0";
+  version = "4.3.2";
 
 in buildGoPackage {
   pname = "mongo-tools";

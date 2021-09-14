@@ -1,5 +1,5 @@
 { lib, stdenv, fetchurl, sconsPackages, boost, gperftools, pcre-cpp, snappy, zlib, libyamlcpp
-, sasl, openssl, libpcap, curl, Security, CoreFoundation, cctools }:
+, sasl, openssl, libpcap, curl, lzma, Security, CoreFoundation, cctools }:
 
 # Note:
 # The command line tools are written in Go as part of a different package (mongodb-tools)
@@ -7,10 +7,14 @@
 with lib;
 
 { version, sha256, patches ? []
+, excludePlatforms ? []
 , license ? lib.licenses.sspl
 }@args:
 
 let
+  prefixKey = if versionAtLeast version "4.4"
+    then "PREFIX="
+    else "--prefix=";
   variants = if versionAtLeast version "4.2"
     then rec { python = scons.python.withPackages (ps: with ps; [ pyyaml cheetah3 psutil setuptools ]);
             scons = sconsPackages.scons_latest;
@@ -23,7 +27,7 @@ let
             mozjsReplace = "defined(HAVE_SINCOS)";
           };
   system-libraries = [
-    "boost"
+    # "boost"
     "pcre"
     "snappy"
     "yaml"
@@ -36,7 +40,7 @@ let
   inherit (lib) systems subtractLists;
 
 in stdenv.mkDerivation rec {
-  inherit version;
+  inherit version prefixKey;
   pname = "mongodb";
 
   src = fetchurl {
@@ -46,7 +50,7 @@ in stdenv.mkDerivation rec {
 
   nativeBuildInputs = [ variants.scons ];
   buildInputs = [
-    boost
+    # boost
     curl
     gperftools
     libpcap
@@ -102,7 +106,8 @@ in stdenv.mkDerivation rec {
     sconsFlags+=" CXX=$CXX"
   '' + optionalString stdenv.isAarch64 ''
     sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
-  '';
+  ''
+  ;
 
   preInstall = ''
     mkdir -p "$out/lib"
@@ -119,8 +124,6 @@ in stdenv.mkDerivation rec {
     runHook postInstallCheck
   '';
 
-  prefixKey = "--prefix=";
-
   enableParallelBuilding = true;
 
   hardeningEnable = [ "pie" ];
@@ -131,6 +134,6 @@ in stdenv.mkDerivation rec {
     inherit license;
 
     maintainers = with maintainers; [ bluescreen303 offline cstrahan ];
-    platforms = subtractLists systems.doubles.i686 systems.doubles.unix;
+    platforms = subtractLists (systems.doubles.i686 ++ excludePlatforms) systems.doubles.unix;
   };
 }

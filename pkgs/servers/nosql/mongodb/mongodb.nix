@@ -27,7 +27,7 @@ let
             mozjsReplace = "defined(HAVE_SINCOS)";
           };
   system-libraries = [
-    # "boost"
+    # "boost" -- allow appropriate vendoring
     "pcre"
     "snappy"
     "yaml"
@@ -55,6 +55,7 @@ in stdenv.mkDerivation rec {
     gperftools
     libpcap
     libyamlcpp
+    lzma
     openssl
     pcre-cpp
     variants.python

@@ -158,7 +158,6 @@ stdenv.mkDerivation {
     ./0016-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
     ./0017-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
     ./0018-logind-seat-debus-show-CanMultiSession-again.patch
-    ./0019-Revert-pkg-config-prefix-is-not-really-configurable-.patch
     # the below are a set of musl-enabling packages from openembeded.
     # some of them (according to the author of musl-libc) are of
     # spurious quality: https://www.openwall.com/lists/musl/2019/11/08/6

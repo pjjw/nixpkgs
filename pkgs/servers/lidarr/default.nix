@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchurl, libmediainfo, sqlite, curl, dotnetCorePackages, openssl, chromaprint, makeWrapper }:
+{ lib, stdenv, fetchurl, libmediainfo, sqlite, curl, dotnetCorePackages, openssl, icu, chromaprint, makeWrapper }:
 let
   os = if stdenv.isDarwin then "osx" else "linux";
   arch = {
@@ -34,10 +34,15 @@ in stdenv.mkDerivation rec {
       --add-flags "$out/share/${pname}-${version}/Lidarr.dll" \
       --prefix PATH : ${lib.makeBinPath [ chromaprint ]} \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
-          curl sqlite openssl libmediainfo ]}
+          curl sqlite openssl icu libmediainfo ]}
 
     runHook postInstall
   '';
+
+  passthru = {
+    updateScript = ./update.sh;
+    tests.smoke-test = nixosTests.lidarr;
+  };
 
   meta = with lib; {
     description = "A Usenet/BitTorrent music downloader";

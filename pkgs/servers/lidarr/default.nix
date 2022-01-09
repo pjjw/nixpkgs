@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchurl, libmediainfo, sqlite, curl, dotnetCorePackages, openssl, icu, chromaprint, makeWrapper }:
+{ lib, stdenv, fetchurl, libmediainfo, sqlite, curl, dotnetCorePackages, openssl, icu, chromaprint, makeWrapper, nixosTests }:
 let
   os = if stdenv.isDarwin then "osx" else "linux";
   arch = {
@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
       --add-flags "$out/share/${pname}-${version}/Lidarr.dll" \
       --prefix PATH : ${lib.makeBinPath [ chromaprint ]} \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
-          curl sqlite openssl icu libmediainfo ]}
+          curl sqlite openssl mono icu libmediainfo ]}
 
     runHook postInstall
   '';

@@ -27,14 +27,11 @@ in stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/bin
-    cp -r * $out/bin/
-
-    # Mark main executable as executable
-    chmod +x $out/bin/Lidarr
+    mkdir -p $out/{bin,share/${pname}-${version}}
+    cp -r * $out/share/${pname}-${version}/.
 
     makeWrapper "${dotnetCorePackages.runtime_3_1}/bin/dotnet" $out/bin/Lidarr \
-      --add-flags "$out/bin/Lidarr.dll" \
+      --add-flags "$out/share/${pname}-${version}/Lidarr.dll" \
       --prefix PATH : ${lib.makeBinPath [ chromaprint ]} \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
           curl sqlite openssl libmediainfo ]}
